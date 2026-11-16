@@ -85,7 +85,6 @@ public class BinarySearchTree {
         root.left = constructByInorder(arr, st, mid - 1);
         root.right = constructByInorder(arr, mid + 1, end);
         return root;
-
     }
 
     static void main(String[] args) {
