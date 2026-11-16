@@ -5,17 +5,12 @@ public class InfixToPrefixConverter {
 
     // Helper method to define operator precedence
     private static int precedence(char ch) {
-        switch (ch) {
-            case '+':
-            case '-':
-                return 1;
-            case '*':
-            case '/':
-                return 2;
-            case '^':
-                return 3;
-        }
-        return -1;
+        return switch (ch) {
+            case '+', '-' -> 1;
+            case '*', '/' -> 2;
+            case '^' -> 3;
+            default -> -1;
+        };
     }
 
     // Helper method to convert an expression to Postfix
