@@ -2,6 +2,7 @@ package Tree;
 
 
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 import java.util.Stack;
 
@@ -34,7 +35,6 @@ public class BinaryTree {
         if (root == null) return;
         display(root.left);
         System.out.print(root.val + " ");
-
         display(root.right);
     }
 
@@ -90,17 +90,49 @@ public class BinaryTree {
             if(temp.right!=null) st1.add(temp.right);
         }
         while (!st2.isEmpty()){
-            System.out.print(st2.pop()+" ");
+            System.out.print(st2.pop().val+" ");
         }
 
     }
 
 
-    public static void main(String[] args) {
-        int[] arr = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0};
+    private static void runTestCase(int testNum, String name, int[] arr) {
+        System.out.println("==========================================");
+        System.out.println("Test " + testNum + ": " + name);
         TreeNode root = MakeTree(arr);
-        postOrder(root);
-        System.out.println(" ");
+
+        System.out.print("display (recursive inorder): ");
         display(root);
+        System.out.println();
+
+        System.out.print("level (BFS)                : ");
+        level(root);
+        System.out.println();
+
+        System.out.print("preorder (iterative)       : ");
+        preorder(root);
+        System.out.println();
+
+        System.out.print("inorder (iterative)        : ");
+        inorder(root);
+        System.out.println();
+
+        System.out.print("postOrder (two stacks)     : ");
+        postOrder(root);
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        // Test 1: Standard tree with missing right child on node 2 and missing left child on node 3
+        runTestCase(1, "Mixed children with -1", new int[]{1, 2, 3, 4, -1, 5, 6});
+
+        // Test 2: Full binary tree
+        runTestCase(2, "Full binary tree", new int[]{10, 5, 15, 2, 7, 12, 20});
+
+        // Test 3: Left-skewed chain
+        runTestCase(3, "Left-skewed tree", new int[]{1, 2, -1, 3, -1, 4, -1});
+
+        // Test 4: Single-node tree
+        runTestCase(4, "Single node", new int[]{42});
     }
 }
