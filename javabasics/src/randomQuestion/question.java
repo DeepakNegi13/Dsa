@@ -37,7 +37,25 @@ class pair {
 }
 
 public class question {
+	//leetcode 3561
+	public String resultingString(String s) {
+		Stack<Character> st = new Stack<>();
+		for(int i = 0;i<s.length();i++){
+			if(st.isEmpty()) st.push(s.charAt(i));
+			else if(checkConsecutive(st.peek(),s.charAt(i))) st.pop();
+			else st.push(s.charAt(i));
+		}
 
+		StringBuilder sb = new StringBuilder();
+		while (!st.isEmpty()) sb.insert(0,st.pop());
+		return sb.toString();
+	}
+	private boolean checkConsecutive(char c1, char c2) {
+		return Math.abs(precedence(c1) - precedence(c2)) == 1 || Math.abs(precedence(c1) - precedence(c2)) == 25;
+	}
+	private int precedence(char c1) {
+		return (int) (c1) - 97;
+	}
 
 	//pick and skip concept
 	public void helper(int[] nums, List<List<Integer>> arr, List<Integer> temp, int i) {
@@ -61,7 +79,7 @@ public class question {
 
 	public List<String> generateParenthesis(int n) {
 		List<String> ans = new ArrayList<>();
-		String str = new String();
+		String str = "";
 		helperString(n, 0, ans, str);
 		return ans;
 	}
@@ -69,7 +87,7 @@ public class question {
 	private void helperString(int n, int i, List<String> ans, String str) {
 		if (n == i) {
 			for (int j = 1; j <= 2 * n - str.length(); j++) str = str + ")";
-			ans.add(new String(str));
+			ans.add(str);
 			return;
 		}
 		str = str + "(";
@@ -189,7 +207,7 @@ public class question {
 		return GCD(max % min, min);
 	}
 
-	static ArrayList<Integer> leaders(int arr[]) {
+	static ArrayList<Integer> leaders(int[] arr) {
 		ArrayList<Integer> ans = new ArrayList<>();
 		int right = arr.length - 1;
 		int max = Integer.MIN_VALUE;
@@ -237,16 +255,16 @@ public class question {
 		int n = arr.length;
 		if (n == 1) return;
 		int[] arr1 = new int[n / 2];
-		for (int i = 0; i < n / 2; i++) arr1[i] = arr[i];
+		System.arraycopy(arr, 0, arr1, 0, n / 2);
 		int[] arr2 = new int[n - n / 2];
-		for (int i = 0; i < n - n / 2; i++) arr2[i] = arr[n / 2 + i];
+		if (n - n / 2 >= 0) System.arraycopy(arr, n / 2 + 0, arr2, 0, n - n / 2);
 		inverse(arr1, count);
 		inverse(arr2, count);
 		counting(arr1, arr2, count);
 
 	}
 
-	public static int inversionCount(int arr[]) {
+	public static int inversionCount(int[] arr) {
 		int[] count = {0};
 		inverse(arr, count);
 		return count[0];
@@ -378,7 +396,7 @@ public class question {
 	}*/
 
 	static void main(String[] args) {
-		System.out.println(reverseWords("a good   example"));
+		System.out.println((int) 'a');
 	}
 
 
