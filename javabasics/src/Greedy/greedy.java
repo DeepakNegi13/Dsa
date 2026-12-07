@@ -76,7 +76,37 @@ public class greedy {
 		}
 		return operation;
 	}
+
+
+	//leetcode 2224
+	public static int strToInt(char ch){
+		return ch - '0';
+	}
+	public static int conTimeToInt(String time){
+		//time--> 00:00 (String formate)
+		int num = (strToInt(time.charAt(0))*10 + strToInt(time.charAt(1)))*60 + (strToInt(time.charAt(3))*10 + strToInt(time.charAt(4)));
+		return num;
+	}
+	public int convertTime(String current, String correct) {
+		int firstTime = conTimeToInt(current);
+		int lastTime = conTimeToInt(correct);
+		int diff = lastTime - firstTime;
+		int op = diff/60;
+		diff = diff%60;
+		op += diff/15;
+		diff = diff%15;
+		op += diff/5;
+		diff = diff%5;
+		op += diff;
+		return op;
+
+
+	}
+
+
 	static void main(String[] args) {
+		System.out.println(conTimeToInt("cucu"));
+
 
 	}
 }
