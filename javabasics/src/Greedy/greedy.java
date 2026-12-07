@@ -1,6 +1,7 @@
 package Greedy;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class greedy {
 
@@ -103,6 +104,25 @@ public class greedy {
 
 	}
 
+
+	//leetcode 455
+	public int findContentChildren(int[] g, int[] s) {
+		Arrays.sort(g);
+		Arrays.sort(s);
+		int i = 0;
+		int j = 0;
+		int child = 0;
+		while (i<g.length && j<s.length){
+			if(g[i]<=s[j]){
+				child++;
+				i++;
+				j++;
+			}else {
+				j++;
+			}
+		}
+		return child;
+	}
 
 	static void main(String[] args) {
 		System.out.println(conTimeToInt("cucu"));
