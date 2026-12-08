@@ -124,6 +124,7 @@ public class greedy {
 		return child;
 	}
 
+
 	static void main(String[] args) {
 		System.out.println(conTimeToInt("cucu"));
 
