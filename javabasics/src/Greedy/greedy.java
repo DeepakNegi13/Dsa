@@ -135,6 +135,31 @@ public class greedy {
 		return (odd>even)?even:odd;
 	}
 
+	//leetcode 55
+	public boolean canJump(int[] nums) {
+		int[] dp = new int[nums.length];
+		for(int i = 0;i<dp.length;i++){
+			dp[i] = 2;
+		}
+		return jump(nums,0,dp);
+	}
+	public boolean jump(int[] nums,int i,int[] dp){
+		if(i==nums.length-1) return true;
+		if(i>=nums.length) return false;
+		boolean flag = false;
+		for(int j = 1;j<=nums[i] && i+j<dp.length;j++){
+			if(dp[i+j]==2){
+				boolean temp = flag = flag || jump(nums,i+j,dp);
+				if(temp)  return true;
+				else dp[i+j] = 0;
+			}else  {
+				if(dp[i+j]==1) return true;
+			}
+		}
+		return flag;
+
+	}
+
 	static void main(String[] args) {
 		System.out.println(conTimeToInt("cucu"));
 
