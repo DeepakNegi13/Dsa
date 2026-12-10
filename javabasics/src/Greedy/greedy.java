@@ -178,6 +178,34 @@ public class greedy {
 		return 1+ jumps(nums,idx,n);
 	}
 
+	//leetcode 376
+	public int wiggleMaxLength(int[] nums) {
+		int count = 1;
+		//true means positive
+		int flag = 0;
+		for(int i = 1;i<nums.length;i++){
+			if(flag == 0){
+				if(nums[i]<nums[i-1]){
+					flag = -1;
+					count++;
+				}
+				else if(nums[i]>nums[i-1]){
+					flag = 1;
+					count++;
+				}
+			}
+			else if(flag == 1 && nums[i]<nums[i-1]){
+				count++;
+				flag = -1;
+			}
+			else if(flag == -1 && nums[i]>nums[i-1]){
+				count++;
+				flag = +1;
+			}
+		}
+		return count;
+	}
+
 	static void main(String[] args) {
 		System.out.println(conTimeToInt("cucu"));
 
