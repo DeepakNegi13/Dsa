@@ -160,6 +160,24 @@ public class greedy {
 
 	}
 
+	//leetcode 45
+	public int jump(int[] nums) {
+		int n = nums.length;
+		return jumps(nums,n-1,n);
+	}
+	public static int jumps(int[] nums,int i,int n){
+		if(i==0) return 0;
+		int idx = 0;
+		for(int j = 0;j<=i;j++){
+			if(nums[j]>=i-j){
+				idx = j;
+				break;
+			}
+		}
+		if(idx == 0) return 1;
+		return 1+ jumps(nums,idx,n);
+	}
+
 	static void main(String[] args) {
 		System.out.println(conTimeToInt("cucu"));
 
