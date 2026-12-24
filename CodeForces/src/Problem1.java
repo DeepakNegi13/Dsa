@@ -2,7 +2,8 @@ import java.util.Scanner;
 
 public class Problem1 {
 
-
+    //----------- Rating 800 ------------------
+    //----------- Watermelon problem ------------------
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
